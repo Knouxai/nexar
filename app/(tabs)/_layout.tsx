@@ -134,6 +134,24 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="subscriptions"
+        options={{
+          title: "Pro",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="star.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="customer-support"
+        options={{
+          title: "Support",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="headphones" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="developer"
         options={{
           title: t.tabs.developer,
