@@ -1,5 +1,6 @@
 import { ScrollView, Text, View, Pressable, Switch } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
+import { AnimatedText } from "@/components/animated-text";
 import { useState } from "react";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useColors } from "@/hooks/use-colors";
@@ -63,8 +64,12 @@ export default function SettingsScreen() {
         <View className="gap-6">
           {/* Header */}
           <View className="gap-2">
-            <Text className="text-3xl font-bold text-foreground">{t.settings.title}</Text>
-            <Text className="text-base text-muted">{t.settings.subtitle}</Text>
+            <AnimatedText className="text-3xl font-bold text-foreground">
+              {t.settings.title}
+            </AnimatedText>
+            <AnimatedText className="text-base text-muted">
+              {t.settings.subtitle}
+            </AnimatedText>
           </View>
 
           {/* Language Selection */}
@@ -72,8 +77,8 @@ export default function SettingsScreen() {
             <View className="p-4 border-b border-border">
               <Text className="text-lg font-semibold text-foreground">{t.settings.language}</Text>
             </View>
-            <View className="gap-2 p-4">
-              {(["en", "ar"] as const).map((lang) => (
+               <View className="gap-2">
+              {(["en", "ar", "fr"] as const).map((lang) => (
                 <Pressable
                   key={lang}
                   onPress={() => setLanguage(lang)}
@@ -95,7 +100,11 @@ export default function SettingsScreen() {
                       language === lang ? "text-background" : "text-foreground"
                     }`}
                   >
-                    {lang === "en" ? t.settings.english : t.settings.arabic}
+                    {lang === "en"
+                      ? t.settings.english
+                      : lang === "ar"
+                        ? t.settings.arabic
+                        : t.settings.french}
                   </Text>
                 </Pressable>
               ))}

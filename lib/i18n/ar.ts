@@ -133,6 +133,7 @@ export const ar = {
     selectLanguage: "اختر اللغة",
     english: "English",
     arabic: "العربية",
+    french: "Français",
   },
 
   // Developer

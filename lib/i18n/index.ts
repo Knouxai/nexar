@@ -1,11 +1,13 @@
 import { en } from "./en";
 import { ar } from "./ar";
+import { fr } from "./fr";
 
-export type Language = "en" | "ar";
+export type Language = "en" | "ar" | "fr";
 
 export const translations = {
   en,
   ar,
+  fr,
 };
 
 export const getTranslation = (language: Language) => {
