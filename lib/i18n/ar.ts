@@ -171,6 +171,22 @@ export const ar = {
     email: "contact@knoux.io",
   },
 
+  // Streaming
+  streaming: {
+    title: "البث المباشر",
+    subtitle: "بث مباشر على YouTube و Twitch و Facebook",
+    status: "حالة البث",
+    duration: "مدة البث",
+    viewers: "عدد المشاهدين",
+    uploadSpeed: "سرعة الرفع",
+    quality: "الجودة",
+    startStream: "بدء البث",
+    stopStream: "إيقاف البث",
+    connecting: "جاري الاتصال...",
+    pause: "إيقاف مؤقت",
+    resume: "استئناف",
+  },
+
   // Tab Navigation
   tabs: {
     home: "الرئيسية",
@@ -178,6 +194,7 @@ export const ar = {
     audio: "الصوت",
     edit: "التحرير",
     cloud: "السحابة",
+    streaming: "البث",
     settings: "الإعدادات",
     developer: "المطور",
   },
@@ -192,5 +209,8 @@ export const ar = {
     syncFailed: "فشلت المزامنة",
     settingsSaved: "تم حفظ الإعدادات",
     languageChanged: "تم تغيير اللغة",
+    streamStarted: "بدأ البث",
+    streamStopped: "توقف البث",
+    streamError: "خطأ في البث",
   },
 };

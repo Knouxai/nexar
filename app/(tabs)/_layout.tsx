@@ -5,9 +5,11 @@ import { HapticTab } from "@/components/haptic-tab";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { Platform } from "react-native";
 import { useColors } from "@/hooks/use-colors";
+import { useLanguage } from "@/lib/language-context";
 
 export default function TabLayout() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const bottomPadding = Platform.OS === "web" ? 12 : Math.max(insets.bottom, 8);
   const tabBarHeight = 56 + bottomPadding;
@@ -31,50 +33,77 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: t.tabs.home,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="house.fill" color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="screen-recording"
         options={{
-          title: "Recording",
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="videocam" color={color} />,
+          title: t.tabs.recording,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="video.fill" color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="audio-recording"
         options={{
-          title: "Audio",
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="mic" color={color} />,
+          title: t.tabs.audio,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="mic.fill" color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="video-editing"
         options={{
-          title: "Edit",
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="edit" color={color} />,
+          title: t.tabs.edit,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="wand.and.stars" color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="cloud-sync"
         options={{
-          title: "Cloud",
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="cloud-upload" color={color} />,
+          title: t.tabs.cloud,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="cloud.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="streaming"
+        options={{
+          title: t.tabs.streaming,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol
+              size={28}
+              name="antenna.radiowaves.left.and.right"
+              color={color}
+            />
+          ),
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
-          title: "Settings",
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="settings" color={color} />,
+          title: t.tabs.settings,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="gearshape.fill" color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="developer"
         options={{
-          title: "Developer",
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="person" color={color} />,
+          title: t.tabs.developer,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="person.fill" color={color} />
+          ),
         }}
       />
     </Tabs>

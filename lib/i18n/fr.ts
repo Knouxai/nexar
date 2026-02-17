@@ -163,4 +163,47 @@ export const fr = {
     },
     email: "contact@knoux.io",
   },
+
+  // Streaming
+  streaming: {
+    title: "Diffusion en direct",
+    subtitle: "Diffusez en direct sur YouTube, Twitch ou Facebook",
+    status: "État du flux",
+    duration: "Durée du flux",
+    viewers: "Nombre de spectateurs",
+    uploadSpeed: "Vitesse de téléchargement",
+    quality: "Qualité",
+    startStream: "Démarrer le flux",
+    stopStream: "Arrêter le flux",
+    connecting: "Connexion en cours...",
+    pause: "Pause",
+    resume: "Reprendre",
+  },
+
+  // Tab Navigation
+  tabs: {
+    home: "Accueil",
+    recording: "Enregistrement",
+    audio: "Audio",
+    edit: "Édition",
+    cloud: "Cloud",
+    streaming: "Diffusion",
+    settings: "Paramètres",
+    developer: "Développeur",
+  },
+
+  // Messages
+  messages: {
+    recordingStarted: "Enregistrement commencé",
+    recordingStopped: "Enregistrement arrêté",
+    recordingFailed: "Échec de l'enregistrement",
+    syncStarted: "Synchronisation commencée",
+    syncCompleted: "Synchronisation terminée",
+    syncFailed: "Échec de la synchronisation",
+    settingsSaved: "Paramètres enregistrés",
+    languageChanged: "Langue modifiée",
+    streamStarted: "Flux commencé",
+    streamStopped: "Flux arrêté",
+    streamError: "Erreur de flux",
+  },
 };

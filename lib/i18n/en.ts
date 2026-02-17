@@ -171,6 +171,22 @@ export const en = {
     email: "contact@knoux.io",
   },
 
+  // Streaming
+  streaming: {
+    title: "Live Streaming",
+    subtitle: "Stream to YouTube, Twitch, or Facebook",
+    status: "Stream Status",
+    duration: "Duration",
+    viewers: "Viewers",
+    uploadSpeed: "Upload Speed",
+    quality: "Quality",
+    startStream: "Start Stream",
+    stopStream: "Stop Stream",
+    connecting: "Connecting...",
+    pause: "Pause",
+    resume: "Resume",
+  },
+
   // Tab Navigation
   tabs: {
     home: "Home",
@@ -178,6 +194,7 @@ export const en = {
     audio: "Audio",
     edit: "Edit",
     cloud: "Cloud",
+    streaming: "Streaming",
     settings: "Settings",
     developer: "Developer",
   },
@@ -192,5 +209,8 @@ export const en = {
     syncFailed: "Sync failed",
     settingsSaved: "Settings saved",
     languageChanged: "Language changed",
+    streamStarted: "Stream started",
+    streamStopped: "Stream stopped",
+    streamError: "Stream error",
   },
 };
