@@ -3,11 +3,13 @@ import { ScreenContainer } from "@/components/screen-container";
 import { useState } from "react";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useColors } from "@/hooks/use-colors";
+import { useLanguage } from "@/lib/language-context";
 import { MaterialIcons } from "@expo/vector-icons";
 
 export default function SettingsScreen() {
   const colorScheme = useColorScheme();
   const colors = useColors();
+  const { t, language, setLanguage } = useLanguage();
   const [darkMode, setDarkMode] = useState(colorScheme === "dark");
   const [notifications, setNotifications] = useState(true);
   const [autoBackup, setAutoBackup] = useState(true);
@@ -15,10 +17,10 @@ export default function SettingsScreen() {
 
   const settingsSections = [
     {
-      title: "Display",
+      title: t.settings.display,
       items: [
         {
-          label: "Dark Mode",
+          label: t.settings.darkMode,
           value: darkMode,
           onChange: setDarkMode,
           icon: "dark-mode",
@@ -26,10 +28,10 @@ export default function SettingsScreen() {
       ],
     },
     {
-      title: "Notifications",
+      title: t.settings.notifications,
       items: [
         {
-          label: "Enable Notifications",
+          label: t.settings.enableNotifications,
           value: notifications,
           onChange: setNotifications,
           icon: "notifications",
@@ -37,16 +39,16 @@ export default function SettingsScreen() {
       ],
     },
     {
-      title: "Recording",
+      title: t.settings.recording,
       items: [
         {
-          label: "Auto Backup",
+          label: t.settings.autoBackup,
           value: autoBackup,
           onChange: setAutoBackup,
           icon: "backup",
         },
         {
-          label: "High Quality Default",
+          label: t.settings.highQualityDefault,
           value: highQuality,
           onChange: setHighQuality,
           icon: "hd",
@@ -61,8 +63,43 @@ export default function SettingsScreen() {
         <View className="gap-6">
           {/* Header */}
           <View className="gap-2">
-            <Text className="text-3xl font-bold text-foreground">Settings</Text>
-            <Text className="text-base text-muted">Customize your app experience</Text>
+            <Text className="text-3xl font-bold text-foreground">{t.settings.title}</Text>
+            <Text className="text-base text-muted">{t.settings.subtitle}</Text>
+          </View>
+
+          {/* Language Selection */}
+          <View className="bg-surface rounded-2xl border border-border overflow-hidden">
+            <View className="p-4 border-b border-border">
+              <Text className="text-lg font-semibold text-foreground">{t.settings.language}</Text>
+            </View>
+            <View className="gap-2 p-4">
+              {(["en", "ar"] as const).map((lang) => (
+                <Pressable
+                  key={lang}
+                  onPress={() => setLanguage(lang)}
+                  className={`py-3 px-4 rounded-lg border flex-row items-center gap-3 ${
+                    language === lang
+                      ? "bg-primary border-primary"
+                      : "bg-background border-border"
+                  }`}
+                >
+                  <View
+                    className={`w-4 h-4 rounded-full border-2 ${
+                      language === lang
+                        ? "bg-background border-background"
+                        : "border-muted"
+                    }`}
+                  />
+                  <Text
+                    className={`text-sm font-semibold ${
+                      language === lang ? "text-background" : "text-foreground"
+                    }`}
+                  >
+                    {lang === "en" ? t.settings.english : t.settings.arabic}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
           </View>
 
           {/* Settings Sections */}
@@ -90,37 +127,37 @@ export default function SettingsScreen() {
 
           {/* Storage Info */}
           <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
-            <Text className="text-lg font-semibold text-foreground">Storage</Text>
+            <Text className="text-lg font-semibold text-foreground">{t.settings.storage}</Text>
             <View className="gap-3">
               <View className="flex-row items-center justify-between">
-                <Text className="text-sm text-muted">Used Space</Text>
+                <Text className="text-sm text-muted">{t.settings.usedSpace}</Text>
                 <Text className="text-sm font-semibold text-foreground">0 MB</Text>
               </View>
               <View className="bg-background rounded-full h-2 overflow-hidden">
                 <View className="bg-primary h-full" style={{ width: "0%" }} />
               </View>
               <View className="flex-row items-center justify-between">
-                <Text className="text-sm text-muted">Available</Text>
-                <Text className="text-sm font-semibold text-foreground">Unlimited</Text>
+                <Text className="text-sm text-muted">{t.settings.available}</Text>
+                <Text className="text-sm font-semibold text-foreground">{t.settings.available}</Text>
               </View>
             </View>
           </View>
 
           {/* App Info */}
           <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
-            <Text className="text-lg font-semibold text-foreground">About</Text>
+            <Text className="text-lg font-semibold text-foreground">{t.settings.about}</Text>
             <View className="gap-3">
               <View className="flex-row items-center justify-between">
-                <Text className="text-sm text-muted">App Name</Text>
+                <Text className="text-sm text-muted">{t.settings.appName}</Text>
                 <Text className="text-sm font-semibold text-foreground">Knoux Nexar Pro</Text>
               </View>
               <View className="flex-row items-center justify-between">
-                <Text className="text-sm text-muted">Version</Text>
+                <Text className="text-sm text-muted">{t.settings.version}</Text>
                 <Text className="text-sm font-semibold text-foreground">1.0.0</Text>
               </View>
               <View className="flex-row items-center justify-between">
-                <Text className="text-sm text-muted">Developer</Text>
-                <Text className="text-sm font-semibold text-foreground">Eng. Sadek Elgazar</Text>
+                <Text className="text-sm text-muted">{t.settings.developer}</Text>
+                <Text className="text-sm font-semibold text-foreground">{t.developer.name}</Text>
               </View>
             </View>
           </View>
@@ -129,13 +166,13 @@ export default function SettingsScreen() {
           <View className="gap-2">
             <Pressable className="bg-surface border border-border py-3 px-6 rounded-full active:opacity-70">
               <Text className="text-center text-base font-semibold text-foreground">
-                Clear Cache
+                {t.settings.clearCache}
               </Text>
             </Pressable>
 
             <Pressable className="bg-surface border border-border py-3 px-6 rounded-full active:opacity-70">
               <Text className="text-center text-base font-semibold text-foreground">
-                Reset Settings
+                {t.settings.resetSettings}
               </Text>
             </Pressable>
           </View>

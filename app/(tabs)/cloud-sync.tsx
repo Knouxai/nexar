@@ -2,11 +2,13 @@ import { ScrollView, Text, View, Pressable, Switch } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useState, useEffect } from "react";
 import { cloudSyncService, SyncStatus } from "@/lib/services/cloud-sync-service";
+import { useLanguage } from "@/lib/language-context";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useColors } from "@/hooks/use-colors";
 
 export default function CloudSyncScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const [status, setStatus] = useState<SyncStatus>({
     isSyncing: false,
     lastSyncTime: null,
@@ -19,7 +21,6 @@ export default function CloudSyncScreen() {
   const [syncInterval, setSyncInterval] = useState(30);
 
   useEffect(() => {
-    // Load initial status
     const initialStatus = cloudSyncService.getStatus();
     setStatus(initialStatus);
 
@@ -45,7 +46,7 @@ export default function CloudSyncScreen() {
   };
 
   const formatDate = (timestamp: number | null) => {
-    if (!timestamp) return "Never";
+    if (!timestamp) return t.cloudSync.never;
     const date = new Date(timestamp);
     return date.toLocaleDateString() + " " + date.toLocaleTimeString();
   };
@@ -71,51 +72,51 @@ export default function CloudSyncScreen() {
         <View className="gap-6">
           {/* Header */}
           <View className="gap-2">
-            <Text className="text-3xl font-bold text-foreground">Cloud Sync</Text>
-            <Text className="text-base text-muted">Backup and synchronize your files</Text>
+            <Text className="text-3xl font-bold text-foreground">{t.cloudSync.title}</Text>
+            <Text className="text-base text-muted">{t.cloudSync.subtitle}</Text>
           </View>
 
           {/* Status Card */}
           <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
             <View className="flex-row items-center justify-between">
-              <Text className="text-lg font-semibold text-foreground">Sync Status</Text>
+              <Text className="text-lg font-semibold text-foreground">{t.cloudSync.syncStatus}</Text>
               {status.isSyncing ? (
                 <View className="flex-row items-center gap-2">
                   <View className="w-3 h-3 bg-primary rounded-full animate-pulse" />
-                  <Text className="text-sm font-semibold text-primary">Syncing...</Text>
+                  <Text className="text-sm font-semibold text-primary">{t.cloudSync.syncing}</Text>
                 </View>
               ) : (
                 <View className="flex-row items-center gap-2">
                   <MaterialIcons name="check-circle" size={20} color={colors.success} />
-                  <Text className="text-sm font-semibold text-success">Ready</Text>
+                  <Text className="text-sm font-semibold text-success">{t.cloudSync.ready}</Text>
                 </View>
               )}
             </View>
 
             <View className="gap-3">
               <View className="flex-row items-center justify-between">
-                <Text className="text-sm text-muted">Last Sync</Text>
+                <Text className="text-sm text-muted">{t.cloudSync.lastSync}</Text>
                 <Text className="text-sm font-semibold text-foreground">
                   {formatDate(status.lastSyncTime)}
                 </Text>
               </View>
 
               <View className="flex-row items-center justify-between">
-                <Text className="text-sm text-muted">Storage Used</Text>
+                <Text className="text-sm text-muted">{t.cloudSync.storageUsed}</Text>
                 <Text className="text-sm font-semibold text-foreground">
                   {formatFileSize(status.storageUsed)}
                 </Text>
               </View>
 
               <View className="flex-row items-center justify-between">
-                <Text className="text-sm text-muted">Files Synced</Text>
+                <Text className="text-sm text-muted">{t.cloudSync.filesSynced}</Text>
                 <Text className="text-sm font-semibold text-foreground">
                   {status.syncedFiles} / {status.totalFiles}
                 </Text>
               </View>
 
               <View className="flex-row items-center justify-between">
-                <Text className="text-sm text-muted">Encryption</Text>
+                <Text className="text-sm text-muted">{t.cloudSync.encryption}</Text>
                 <View className="flex-row items-center gap-1">
                   <MaterialIcons
                     name="lock"
@@ -128,7 +129,7 @@ export default function CloudSyncScreen() {
                       color: status.encryptionEnabled ? colors.success : colors.error,
                     }}
                   >
-                    {status.encryptionEnabled ? "Enabled" : "Disabled"}
+                    {status.encryptionEnabled ? t.cloudSync.enabled : t.cloudSync.disabled}
                   </Text>
                 </View>
               </View>
@@ -137,11 +138,11 @@ export default function CloudSyncScreen() {
 
           {/* Settings */}
           <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
-            <Text className="text-lg font-semibold text-foreground">Settings</Text>
+            <Text className="text-lg font-semibold text-foreground">{t.cloudSync.settings}</Text>
 
             {/* Auto Sync Toggle */}
             <View className="flex-row items-center justify-between">
-              <Text className="text-sm text-muted">Auto Sync</Text>
+              <Text className="text-sm text-muted">{t.cloudSync.autoSync}</Text>
               <Switch
                 value={autoSync}
                 onValueChange={(value) => {
@@ -156,7 +157,7 @@ export default function CloudSyncScreen() {
             {autoSync && (
               <View className="gap-2">
                 <View className="flex-row items-center justify-between">
-                  <Text className="text-sm text-muted">Sync Interval</Text>
+                  <Text className="text-sm text-muted">{t.cloudSync.syncInterval}</Text>
                   <Text className="text-sm font-semibold text-foreground">{syncInterval} min</Text>
                 </View>
                 <View className="flex-row gap-2">
@@ -203,7 +204,7 @@ export default function CloudSyncScreen() {
                 color={colors.background}
               />
               <Text className="text-center text-base font-semibold text-background">
-                {status.isSyncing ? "Syncing..." : "Sync Now"}
+                {status.isSyncing ? t.cloudSync.syncing : t.cloudSync.syncNow}
               </Text>
             </Pressable>
           </View>
@@ -213,8 +214,7 @@ export default function CloudSyncScreen() {
             <View className="flex-row gap-3">
               <MaterialIcons name="info" size={20} color={colors.primary} />
               <Text className="flex-1 text-xs text-muted leading-relaxed">
-                Your files are encrypted with AES-256 and compressed before upload. Sync happens
-                automatically based on your interval settings.
+                {t.cloudSync.info}
               </Text>
             </View>
           </View>

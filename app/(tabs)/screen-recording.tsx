@@ -2,9 +2,11 @@ import { ScrollView, Text, View, Pressable, Switch } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useState, useEffect } from "react";
 import { screenRecordingService, RecordingStatus } from "@/lib/services/screen-recording-service";
+import { useLanguage } from "@/lib/language-context";
 import { cn } from "@/lib/utils";
 
 export default function ScreenRecordingScreen() {
+  const { t } = useLanguage();
   const [isRecording, setIsRecording] = useState(false);
   const [status, setStatus] = useState<RecordingStatus>({
     isRecording: false,
@@ -73,23 +75,23 @@ export default function ScreenRecordingScreen() {
         <View className="gap-6">
           {/* Header */}
           <View className="gap-2">
-            <Text className="text-3xl font-bold text-foreground">Screen Recording</Text>
-            <Text className="text-base text-muted">Capture your screen with audio</Text>
+            <Text className="text-3xl font-bold text-foreground">{t.screenRecording.title}</Text>
+            <Text className="text-base text-muted">{t.screenRecording.subtitle}</Text>
           </View>
 
           {/* Status Card */}
           <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
             <View className="gap-2">
-              <Text className="text-sm text-muted">Duration</Text>
+              <Text className="text-sm text-muted">{t.screenRecording.duration}</Text>
               <Text className="text-3xl font-bold text-primary">{formatTime(status.duration)}</Text>
             </View>
             <View className="flex-row gap-4">
               <View className="flex-1">
-                <Text className="text-xs text-muted mb-1">File Size</Text>
+                <Text className="text-xs text-muted mb-1">{t.screenRecording.fileSize}</Text>
                 <Text className="text-lg font-semibold text-foreground">{formatFileSize(status.fileSize)}</Text>
               </View>
               <View className="flex-1">
-                <Text className="text-xs text-muted mb-1">Resolution</Text>
+                <Text className="text-xs text-muted mb-1">{t.screenRecording.resolution}</Text>
                 <Text className="text-lg font-semibold text-foreground">{status.resolution}</Text>
               </View>
             </View>
@@ -97,11 +99,11 @@ export default function ScreenRecordingScreen() {
 
           {/* Settings */}
           <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
-            <Text className="text-lg font-semibold text-foreground">Settings</Text>
+            <Text className="text-lg font-semibold text-foreground">{t.screenRecording.settings}</Text>
 
             {/* Resolution */}
             <View className="gap-2">
-              <Text className="text-sm text-muted">Resolution</Text>
+              <Text className="text-sm text-muted">{t.screenRecording.resolution}</Text>
               <View className="flex-row gap-2">
                 {(["720p", "1080p", "4K"] as const).map((res) => (
                   <Pressable
@@ -129,7 +131,7 @@ export default function ScreenRecordingScreen() {
 
             {/* Frame Rate */}
             <View className="gap-2">
-              <Text className="text-sm text-muted">Frame Rate (FPS)</Text>
+              <Text className="text-sm text-muted">{t.screenRecording.frameRate}</Text>
               <View className="flex-row gap-2">
                 {([24, 30, 60] as const).map((fps) => (
                   <Pressable
@@ -157,7 +159,7 @@ export default function ScreenRecordingScreen() {
 
             {/* Audio Toggle */}
             <View className="flex-row items-center justify-between">
-              <Text className="text-sm text-muted">Include Audio</Text>
+              <Text className="text-sm text-muted">{t.screenRecording.includeAudio}</Text>
               <Switch
                 value={includeAudio}
                 onValueChange={setIncludeAudio}
@@ -174,7 +176,7 @@ export default function ScreenRecordingScreen() {
                 className="bg-primary py-4 px-6 rounded-full active:opacity-80"
               >
                 <Text className="text-center text-base font-semibold text-background">
-                  Start Recording
+                  {t.screenRecording.startRecording}
                 </Text>
               </Pressable>
             ) : (
@@ -183,7 +185,7 @@ export default function ScreenRecordingScreen() {
                 className="bg-error py-4 px-6 rounded-full active:opacity-80"
               >
                 <Text className="text-center text-base font-semibold text-background">
-                  Stop Recording
+                  {t.screenRecording.stopRecording}
                 </Text>
               </Pressable>
             )}

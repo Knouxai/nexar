@@ -101,3 +101,27 @@
 - [ ] Test on physical device
 - [ ] Final optimization
 - [ ] APK export and delivery
+
+
+## Multi-Language Support (Arabic & English)
+
+### Translation System Setup
+- [x] Create translation files for Arabic and English
+- [x] Create Language Context and Provider
+- [x] Create useLanguage hook for easy access
+- [x] Setup language persistence with AsyncStorage
+
+### Screen Updates
+- [x] Update Home screen with translations
+- [x] Update Screen Recording screen with translations
+- [x] Update Audio Recording screen with translations
+- [x] Update Video Editing screen with translations
+- [x] Update Cloud Sync screen with translations
+- [x] Update Settings screen with translations
+- [x] Update Developer screen with translations
+
+### Language Toggle Feature
+- [x] Add language toggle in Settings screen
+- [x] Add RTL support for Arabic
+- [ ] Test all screens in both languages
+- [ ] Verify text alignment and layout in RTL mode

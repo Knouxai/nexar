@@ -2,6 +2,7 @@ import { ScrollView, Text, View, Pressable, Switch } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useState, useEffect } from "react";
 import { audioRecordingService, AudioRecordingStatus } from "@/lib/services/audio-recording-service";
+import { useLanguage } from "@/lib/language-context";
 import { cn } from "@/lib/utils";
 
 export default function AudioRecordingScreen() {
@@ -15,6 +16,7 @@ export default function AudioRecordingScreen() {
   const [audioSource, setAudioSource] = useState<"microphone" | "system" | "both">("microphone");
   const [noiseReduction, setNoiseReduction] = useState(true);
   const [normalization, setNormalization] = useState(true);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const levelListener = (newStatus: AudioRecordingStatus) => {
@@ -66,26 +68,32 @@ export default function AudioRecordingScreen() {
     }
   };
 
+  const audioSourceLabels = {
+    microphone: t.audioRecording.microphone,
+    system: t.audioRecording.system,
+    both: t.audioRecording.both,
+  };
+
   return (
     <ScreenContainer className="p-4">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <View className="gap-6">
           {/* Header */}
           <View className="gap-2">
-            <Text className="text-3xl font-bold text-foreground">Audio Recording</Text>
-            <Text className="text-base text-muted">Record high-quality audio</Text>
+            <Text className="text-3xl font-bold text-foreground">{t.audioRecording.title}</Text>
+            <Text className="text-base text-muted">{t.audioRecording.subtitle}</Text>
           </View>
 
           {/* Status Card */}
           <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
             <View className="gap-2">
-              <Text className="text-sm text-muted">Duration</Text>
+              <Text className="text-sm text-muted">{t.audioRecording.duration}</Text>
               <Text className="text-3xl font-bold text-primary">{formatTime(status.duration)}</Text>
             </View>
 
             {/* Audio Level Visualization */}
             <View className="gap-2">
-              <Text className="text-xs text-muted">Audio Level</Text>
+              <Text className="text-xs text-muted">{t.audioRecording.audioLevel}</Text>
               <View className="bg-background rounded-full h-2 overflow-hidden">
                 <View
                   className="bg-primary h-full"
@@ -97,7 +105,7 @@ export default function AudioRecordingScreen() {
 
             <View className="flex-row gap-4">
               <View className="flex-1">
-                <Text className="text-xs text-muted mb-1">File Size</Text>
+                <Text className="text-xs text-muted mb-1">{t.audioRecording.fileSize}</Text>
                 <Text className="text-lg font-semibold text-foreground">{formatFileSize(status.fileSize)}</Text>
               </View>
             </View>
@@ -105,11 +113,11 @@ export default function AudioRecordingScreen() {
 
           {/* Settings */}
           <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
-            <Text className="text-lg font-semibold text-foreground">Settings</Text>
+            <Text className="text-lg font-semibold text-foreground">{t.audioRecording.settings}</Text>
 
             {/* Audio Source */}
             <View className="gap-2">
-              <Text className="text-sm text-muted">Audio Source</Text>
+              <Text className="text-sm text-muted">{t.audioRecording.audioSource}</Text>
               <View className="gap-2">
                 {(["microphone", "system", "both"] as const).map((source) => (
                   <Pressable
@@ -133,11 +141,11 @@ export default function AudioRecordingScreen() {
                     />
                     <Text
                       className={cn(
-                        "text-sm font-semibold capitalize",
+                        "text-sm font-semibold",
                         audioSource === source ? "text-background" : "text-foreground"
                       )}
                     >
-                      {source}
+                      {audioSourceLabels[source]}
                     </Text>
                   </Pressable>
                 ))}
@@ -146,7 +154,7 @@ export default function AudioRecordingScreen() {
 
             {/* Noise Reduction */}
             <View className="flex-row items-center justify-between">
-              <Text className="text-sm text-muted">Noise Reduction</Text>
+              <Text className="text-sm text-muted">{t.audioRecording.noiseReduction}</Text>
               <Switch
                 value={noiseReduction}
                 onValueChange={setNoiseReduction}
@@ -156,7 +164,7 @@ export default function AudioRecordingScreen() {
 
             {/* Normalization */}
             <View className="flex-row items-center justify-between">
-              <Text className="text-sm text-muted">Normalization</Text>
+              <Text className="text-sm text-muted">{t.audioRecording.normalization}</Text>
               <Switch
                 value={normalization}
                 onValueChange={setNormalization}
@@ -173,7 +181,7 @@ export default function AudioRecordingScreen() {
                 className="bg-primary py-4 px-6 rounded-full active:opacity-80"
               >
                 <Text className="text-center text-base font-semibold text-background">
-                  Start Recording
+                  {t.audioRecording.startRecording}
                 </Text>
               </Pressable>
             ) : (
@@ -182,7 +190,7 @@ export default function AudioRecordingScreen() {
                 className="bg-error py-4 px-6 rounded-full active:opacity-80"
               >
                 <Text className="text-center text-base font-semibold text-background">
-                  Stop Recording
+                  {t.audioRecording.stopRecording}
                 </Text>
               </Pressable>
             )}

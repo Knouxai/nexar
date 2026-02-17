@@ -2,6 +2,7 @@ import { ScrollView, Text, View, Pressable } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
+import { useLanguage } from "@/lib/language-context";
 import { MaterialIcons } from "@expo/vector-icons";
 
 interface ServiceCard {
@@ -15,46 +16,47 @@ interface ServiceCard {
 export default function HomeScreen() {
   const router = useRouter();
   const colors = useColors();
+  const { t } = useLanguage();
 
   const services: ServiceCard[] = [
     {
-      title: "Screen Recording",
-      description: "Record your screen with audio in multiple resolutions",
+      title: t.screenRecording.title,
+      description: t.screenRecording.subtitle,
       icon: "videocam",
       route: "/(tabs)/screen-recording",
       color: "#FF6B6B",
     },
     {
-      title: "Audio Recording",
-      description: "Record high-quality audio with noise reduction",
+      title: t.audioRecording.title,
+      description: t.audioRecording.subtitle,
       icon: "mic",
       route: "/(tabs)/audio-recording",
       color: "#4ECDC4",
     },
     {
-      title: "Video Editing",
-      description: "Edit, trim, merge, and enhance your videos",
+      title: t.videoEditing.title,
+      description: t.videoEditing.subtitle,
       icon: "edit",
       route: "/(tabs)/video-editing",
       color: "#45B7D1",
     },
     {
-      title: "Cloud Sync",
-      description: "Automatic backup with encryption and compression",
+      title: t.cloudSync.title,
+      description: t.cloudSync.subtitle,
       icon: "cloud-upload",
       route: "/(tabs)/cloud-sync",
       color: "#96CEB4",
     },
     {
-      title: "Settings",
-      description: "Configure app preferences and options",
+      title: t.settings.title,
+      description: t.settings.subtitle,
       icon: "settings",
       route: "/(tabs)/settings",
       color: "#FFEAA7",
     },
     {
-      title: "Developer",
-      description: "Meet the developer and connect on social media",
+      title: t.developer.title,
+      description: t.developer.subtitle,
       icon: "person",
       route: "/(tabs)/developer",
       color: "#DDA15E",
@@ -68,24 +70,24 @@ export default function HomeScreen() {
           {/* Header */}
           <View className="gap-2">
             <Text className="text-4xl font-bold text-foreground">Knoux Nexar</Text>
-            <Text className="text-base text-muted">Professional Media Suite</Text>
+            <Text className="text-base text-muted">{t.home.subtitle}</Text>
           </View>
 
           {/* Quick Stats */}
           <View className="flex-row gap-3">
             <View className="flex-1 bg-surface rounded-xl p-4 border border-border">
-              <Text className="text-xs text-muted mb-1">Recordings</Text>
+              <Text className="text-xs text-muted mb-1">{t.home.recordings}</Text>
               <Text className="text-2xl font-bold text-primary">0</Text>
             </View>
             <View className="flex-1 bg-surface rounded-xl p-4 border border-border">
-              <Text className="text-xs text-muted mb-1">Storage</Text>
+              <Text className="text-xs text-muted mb-1">{t.home.storage}</Text>
               <Text className="text-2xl font-bold text-primary">0 MB</Text>
             </View>
           </View>
 
           {/* Services Grid */}
           <View className="gap-3">
-            <Text className="text-lg font-semibold text-foreground">Services</Text>
+            <Text className="text-lg font-semibold text-foreground">{t.home.services}</Text>
             <View className="gap-3">
               {services.map((service, index) => (
                 <Pressable

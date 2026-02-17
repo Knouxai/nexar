@@ -1,174 +1,179 @@
-import { ScrollView, Text, View, Pressable, Image, Linking } from "react-native";
+import { ScrollView, Text, View, Pressable, Linking, Image } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
+import { useLanguage } from "@/lib/language-context";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useColors } from "@/hooks/use-colors";
 
+interface SocialLink {
+  icon: string;
+  label: string;
+  url: string;
+  color: string;
+}
+
 export default function DeveloperScreen() {
+  const { t } = useLanguage();
   const colors = useColors();
 
-  const socialLinks = [
+  const socialLinks: SocialLink[] = [
     {
-      name: "Twitter",
+      icon: "language",
+      label: t.developer.socialLinks.twitter,
       url: "https://twitter.com/knoux7",
-      icon: "twitter",
       color: "#1DA1F2",
     },
     {
-      name: "Facebook",
+      icon: "people",
+      label: t.developer.socialLinks.facebook,
       url: "https://www.facebook.com/share/1bXebP7S7D/",
-      icon: "facebook",
       color: "#1877F2",
     },
     {
-      name: "Pinterest",
+      icon: "image",
+      label: t.developer.socialLinks.pinterest,
       url: "https://www.pinterest.com/knoux7",
-      icon: "pinterest",
       color: "#E60023",
     },
     {
-      name: "TikTok",
-      url: "https://www.tiktok.com/@knoux_7",
       icon: "music-note",
+      label: t.developer.socialLinks.tiktok,
+      url: "https://www.tiktok.com/@knoux_7",
       color: "#000000",
     },
     {
-      name: "Snapchat",
-      url: "https://www.snapchat.com/add/knooux7",
       icon: "camera",
+      label: t.developer.socialLinks.snapchat,
+      url: "https://www.snapchat.com/add/knooux7",
       color: "#FFFC00",
     },
     {
-      name: "WhatsApp",
-      url: "https://wa.me/971503281920",
       icon: "chat",
+      label: t.developer.socialLinks.whatsapp,
+      url: "https://wa.me/971503281920",
       color: "#25D366",
     },
   ];
 
-  const skills = [
-    "PowerShell Automation",
-    "GUI Development",
-    "AI Integration",
-    "Cybersecurity",
-    "System Optimization",
-    "Performance Tuning",
-    "Adaptive Coding",
-    "UX/UI Design",
-  ];
-
-  const handleOpenLink = (url: string) => {
-    Linking.openURL(url).catch((err) => console.error("Failed to open URL:", err));
+  const handleOpenLink = async (url: string) => {
+    try {
+      const supported = await Linking.canOpenURL(url);
+      if (supported) {
+        await Linking.openURL(url);
+      }
+    } catch (error) {
+      console.error("Failed to open link:", error);
+    }
   };
 
-  const handleEmail = () => {
-    Linking.openURL("mailto:contact@knoux.io").catch((err) =>
-      console.error("Failed to open email:", err)
-    );
+  const handleSendEmail = () => {
+    const email = t.developer.email;
+    Linking.openURL(`mailto:${email}`);
   };
 
   return (
     <ScreenContainer className="p-4">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <View className="gap-6">
-          {/* Profile Header */}
-          <View className="items-center gap-4">
-            <Image
-              source={require("@/assets/images/developer-profile.jpg")}
-              className="w-32 h-32 rounded-full border-4"
-              style={{ borderColor: colors.primary }}
-            />
-            <View className="items-center gap-2">
-              <Text className="text-3xl font-bold text-foreground">Eng. Sadek Elgazar</Text>
-              <Text className="text-base font-semibold text-primary">Founder & Lead Developer</Text>
+          {/* Header */}
+          <View className="gap-2">
+            <Text className="text-3xl font-bold text-foreground">{t.developer.title}</Text>
+            <Text className="text-base text-muted">{t.developer.subtitle}</Text>
+          </View>
+
+          {/* Profile Card */}
+          <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
+            {/* Profile Image */}
+            <View className="items-center">
+              <View className="w-24 h-24 rounded-full bg-primary items-center justify-center mb-4">
+                <MaterialIcons name="person" size={48} color={colors.background} />
+              </View>
+              <Text className="text-2xl font-bold text-foreground text-center">{t.developer.name}</Text>
+              <Text className="text-sm text-primary mt-1">{t.developer.role}</Text>
+              <Text className="text-xs text-muted mt-1">{t.developer.location}</Text>
+            </View>
+
+            {/* Description */}
+            <View className="gap-2">
+              <Text className="text-sm text-muted leading-relaxed">{t.developer.description}</Text>
+            </View>
+
+            {/* Device Info */}
+            <View className="bg-background rounded-lg p-3 gap-2">
               <View className="flex-row items-center gap-2">
-                <MaterialIcons name="location-on" size={16} color={colors.muted} />
-                <Text className="text-sm text-muted">Abu Dhabi, UAE</Text>
+                <MaterialIcons name="devices" size={16} color={colors.primary} />
+                <Text className="text-xs text-muted">{t.developer.device}: Knoux7-Core</Text>
               </View>
             </View>
           </View>
 
-          {/* Professional Info */}
-          <View className="bg-surface rounded-2xl p-6 border border-border gap-3">
-            <Text className="text-lg font-semibold text-foreground">Professional Profile</Text>
-            <Text className="text-sm text-muted leading-relaxed">
-              Smart Developer with artistic flavor. Combines programming, automation, AI,
-              cybersecurity, and modern UX/UI design with creative expression.
-            </Text>
-            <View className="flex-row items-center gap-2 mt-2">
-              <MaterialIcons name="devices" size={16} color={colors.primary} />
-              <Text className="text-sm font-semibold text-foreground">Device: Knoux7-Core</Text>
+          {/* Core Skills */}
+          <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
+            <Text className="text-lg font-semibold text-foreground">{t.developer.coreSkills}</Text>
+            <View className="gap-2">
+              {t.developer.skills.map((skill, index) => (
+                <View key={index} className="flex-row items-center gap-2">
+                  <View className="w-2 h-2 bg-primary rounded-full" />
+                  <Text className="text-sm text-foreground">{skill}</Text>
+                </View>
+              ))}
             </View>
           </View>
 
-          {/* Skills */}
-          <View className="gap-3">
-            <Text className="text-lg font-semibold text-foreground">Core Skills</Text>
-            <View className="flex-row flex-wrap gap-2">
-              {skills.map((skill, index) => (
+          {/* Signature Style */}
+          <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
+            <Text className="text-lg font-semibold text-foreground">{t.developer.signatureStyle}</Text>
+            <View className="flex-row gap-2 flex-wrap">
+              {t.developer.styles.map((style, index) => (
                 <View
                   key={index}
-                  className="bg-primary bg-opacity-10 px-4 py-2 rounded-full border border-primary"
+                  className="bg-primary px-3 py-2 rounded-full"
                 >
-                  <Text className="text-xs font-semibold text-primary">{skill}</Text>
+                  <Text className="text-xs font-semibold text-background">{style}</Text>
                 </View>
               ))}
             </View>
           </View>
 
           {/* Social Links */}
-          <View className="gap-3">
-            <Text className="text-lg font-semibold text-foreground">Connect With Me</Text>
-            <View className="flex-row flex-wrap gap-2">
+          <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
+            <Text className="text-lg font-semibold text-foreground">{t.developer.connectWithMe}</Text>
+            <View className="gap-2">
               {socialLinks.map((link, index) => (
                 <Pressable
                   key={index}
                   onPress={() => handleOpenLink(link.url)}
-                  className="flex-1 min-w-[45%] bg-surface border border-border rounded-xl p-3 active:opacity-70"
+                  className="flex-row items-center gap-3 p-3 bg-background rounded-lg active:opacity-70"
                 >
-                  <View className="items-center gap-2">
-                    <View
-                      className="w-10 h-10 rounded-full items-center justify-center"
-                      style={{ backgroundColor: link.color + "20" }}
-                    >
-                      <MaterialIcons
-                        name={link.icon as any}
-                        size={20}
-                        color={link.color}
-                      />
-                    </View>
-                    <Text className="text-xs font-semibold text-foreground text-center">
-                      {link.name}
-                    </Text>
+                  <View
+                    className="w-10 h-10 rounded-full items-center justify-center"
+                    style={{ backgroundColor: link.color + "20" }}
+                  >
+                    <MaterialIcons name={link.icon as any} size={20} color={link.color} />
                   </View>
+                  <Text className="flex-1 text-sm font-semibold text-foreground">{link.label}</Text>
+                  <MaterialIcons name="open-in-new" size={16} color={colors.muted} />
                 </Pressable>
               ))}
             </View>
           </View>
 
-          {/* Contact Button */}
-          <Pressable
-            onPress={handleEmail}
-            className="bg-primary py-4 px-6 rounded-full active:opacity-80 flex-row items-center justify-center gap-2"
-          >
-            <MaterialIcons name="email" size={20} color={colors.background} />
-            <Text className="text-center text-base font-semibold text-background">
-              contact@knoux.io
-            </Text>
-          </Pressable>
+          {/* Email Contact */}
+          <View className="gap-2">
+            <Pressable
+              onPress={handleSendEmail}
+              className="bg-primary py-4 px-6 rounded-full flex-row items-center justify-center gap-2 active:opacity-80"
+            >
+              <MaterialIcons name="email" size={20} color={colors.background} />
+              <Text className="text-center text-base font-semibold text-background">
+                {t.developer.email}
+              </Text>
+            </Pressable>
+          </View>
 
-          {/* Signature Style */}
-          <View className="bg-surface rounded-2xl p-4 border border-border items-center gap-2">
-            <Text className="text-xs text-muted">Signature Style</Text>
-            <View className="flex-row gap-2 flex-wrap justify-center">
-              {["Premium", "Organized", "Performance-aware", "Clean", "Creative"].map(
-                (style, index) => (
-                  <Text key={index} className="text-xs font-semibold text-primary">
-                    {style}
-                    {index < 4 && <Text className="text-primary">.</Text>}
-                  </Text>
-                )
-              )}
-            </View>
+          {/* Footer */}
+          <View className="items-center gap-2 py-4">
+            <Text className="text-xs text-muted">Made with passion by</Text>
+            <Text className="text-xs text-primary font-semibold">Knoux Development</Text>
           </View>
         </View>
       </ScrollView>
