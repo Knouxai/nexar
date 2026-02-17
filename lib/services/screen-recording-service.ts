@@ -3,8 +3,20 @@
  * Handles screen capture with multiple resolutions, frame rates, and audio mixing
  */
 
-import * as FileSystem from "expo-file-system/legacy";
 import { EventEmitter } from "events";
+
+// Check if we're in a web environment
+const isWeb = typeof window !== 'undefined' && !('documentDirectory' in (global as any));
+
+// Import FileSystem only if not on web
+let FileSystem: any = null;
+if (!isWeb) {
+  try {
+    FileSystem = require('expo-file-system/legacy');
+  } catch (e) {
+    console.warn('FileSystem not available in this environment');
+  }
+}
 
 export interface RecordingOptions {
   resolution: "720p" | "1080p" | "4K";
@@ -150,7 +162,7 @@ class ScreenRecordingService extends EventEmitter {
     const recordingsDir = `${FileSystem.documentDirectory}recordings`;
     try {
       const files = await FileSystem.readDirectoryAsync(recordingsDir);
-      return files.filter((f) => f.endsWith(".mp4"));
+      return files.filter((f: string) => f.endsWith(".mp4"));
     } catch {
       return [];
     }

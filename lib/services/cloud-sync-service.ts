@@ -3,9 +3,33 @@
  * Handles automatic cloud backup with encryption and compression
  */
 
-import * as FileSystem from "expo-file-system/legacy";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { EventEmitter } from "events";
+
+// Check if we're in a web environment
+const isWeb = typeof window !== 'undefined' && !('documentDirectory' in (global as any));
+
+// Import FileSystem only if not on web
+let FileSystem: any = null;
+if (!isWeb) {
+  try {
+    FileSystem = require('expo-file-system/legacy');
+  } catch (e) {
+    console.warn('FileSystem not available in this environment');
+  }
+}
+
+// Import AsyncStorage with fallback
+let AsyncStorage: any = null;
+try {
+  AsyncStorage = require('@react-native-async-storage/async-storage').default;
+} catch (e) {
+  // Use localStorage as fallback for web
+  AsyncStorage = {
+    getItem: (key: string) => Promise.resolve(localStorage.getItem(key)),
+    setItem: (key: string, value: string) => Promise.resolve(localStorage.setItem(key, value)),
+    removeItem: (key: string) => Promise.resolve(localStorage.removeItem(key)),
+  };
+}
 
 export interface SyncOptions {
   autoSync: boolean;
@@ -176,7 +200,7 @@ class CloudSyncService extends EventEmitter {
       const dirPath = `${FileSystem.documentDirectory}${dir}`;
       try {
         const dirFiles = await FileSystem.readDirectoryAsync(dirPath);
-        files.push(...dirFiles.map((f) => `${dirPath}/${f}`));
+        files.push(...dirFiles.map((f: string) => `${dirPath}/${f}`));
       } catch {
         // Directory doesn't exist yet
       }

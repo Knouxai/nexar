@@ -69,8 +69,10 @@ export default function HomeScreen() {
         <View className="gap-6 pb-6">
           {/* Header */}
           <View className="gap-2">
-            <Text className="text-4xl font-bold text-foreground">Knoux Nexar</Text>
-            <Text className="text-base text-muted">{t.home.subtitle}</Text>
+            <Text className="text-4xl font-bold text-foreground">🎉 مرحباً!</Text>
+            <Text className="text-2xl font-bold text-primary">مرحباً بالعالم!</Text>
+            <Text className="text-base text-muted">Knoux Nexar Pro - تطبيق تسجيل الشاشة المتقدم</Text>
+            <Text className="text-sm text-muted mt-2">{t.home.subtitle}</Text>
           </View>
 
           {/* Quick Stats */}

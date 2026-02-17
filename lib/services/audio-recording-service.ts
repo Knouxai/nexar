@@ -3,8 +3,20 @@
  * Handles audio recording with noise reduction and normalization
  */
 
-import * as FileSystem from "expo-file-system/legacy";
 import { EventEmitter } from "events";
+
+// Check if we're in a web environment
+const isWeb = typeof window !== 'undefined' && !('documentDirectory' in (global as any));
+
+// Import FileSystem only if not on web
+let FileSystem: any = null;
+if (!isWeb) {
+  try {
+    FileSystem = require('expo-file-system/legacy');
+  } catch (e) {
+    console.warn('FileSystem not available in this environment');
+  }
+}
 
 export interface AudioRecordingOptions {
   audioSource: "microphone" | "system" | "both";
@@ -194,7 +206,7 @@ class AudioRecordingService extends EventEmitter {
     const audioDir = `${FileSystem.documentDirectory}audio`;
     try {
       const files = await FileSystem.readDirectoryAsync(audioDir);
-      return files.filter((f) => f.endsWith(".wav"));
+      return files.filter((f: string) => f.endsWith(".wav"));
     } catch {
       return [];
     }
