@@ -82,6 +82,9 @@ const mockUsers: User[] = [
 export default function AdminDashboardUsers() {
   const { t } = useLanguage();
   const colors = useColors();
+  const textSecondary = colors.muted;
+  const primaryForeground = colors.background;
+  const cardBg = colors.background;
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [filterStatus, setFilterStatus] = useState<"all" | "active" | "inactive" | "suspended">("all");
 
@@ -130,13 +133,13 @@ export default function AdminDashboardUsers() {
 
   const renderUserCard = ({ item }: { item: User }) => (
     <TouchableOpacity
-      style={[styles.userCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+      style={[styles.userCard, { backgroundColor: cardBg, borderColor: colors.border }]}
       onPress={() => setSelectedUser(item)}
     >
       <View style={styles.userHeader}>
         <View style={styles.userInfo}>
           <Text style={[styles.userName, { color: colors.text }]}>{item.name}</Text>
-          <Text style={[styles.userEmail, { color: colors.textSecondary }]}>{item.email}</Text>
+          <Text style={[styles.userEmail, { color: textSecondary }]}>{item.email}</Text>
         </View>
         <View
           style={[
@@ -150,14 +153,14 @@ export default function AdminDashboardUsers() {
 
       <View style={styles.userDetails}>
         <View style={styles.detailItem}>
-          <MaterialIcons name="videocam" size={16} color={colors.textSecondary} />
-          <Text style={[styles.detailText, { color: colors.textSecondary }]}>
+          <MaterialIcons name="videocam" size={16} color={textSecondary} />
+          <Text style={[styles.detailText, { color: textSecondary }]}>
             {item.totalRecordings} تسجيل
           </Text>
         </View>
         <View style={styles.detailItem}>
-          <MaterialIcons name="storage" size={16} color={colors.textSecondary} />
-          <Text style={[styles.detailText, { color: colors.textSecondary }]}>
+          <MaterialIcons name="storage" size={16} color={textSecondary} />
+          <Text style={[styles.detailText, { color: textSecondary }]}>
             {item.storageUsed} GB
           </Text>
         </View>
@@ -178,33 +181,33 @@ export default function AdminDashboardUsers() {
       {/* Header */}
       <View style={styles.header}>
         <Text style={[styles.title, { color: colors.text }]}>إدارة المستخدمين</Text>
-        <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+        <Text style={[styles.subtitle, { color: textSecondary }]}>
           إجمالي المستخدمين: {filteredUsers.length}
         </Text>
       </View>
 
       {/* Statistics */}
       <View style={styles.statsContainer}>
-        <View style={[styles.statCard, { backgroundColor: colors.card }]}>
+        <View style={[styles.statCard, { backgroundColor: cardBg }]}>
           <MaterialIcons name="people" size={24} color="#4CAF50" />
           <Text style={[styles.statValue, { color: colors.text }]}>
             {mockUsers.filter(u => u.status === "active").length}
           </Text>
-          <Text style={[styles.statLabel, { color: colors.textSecondary }]}>نشطون</Text>
+          <Text style={[styles.statLabel, { color: textSecondary }]}>نشطون</Text>
         </View>
-        <View style={[styles.statCard, { backgroundColor: colors.card }]}>
+        <View style={[styles.statCard, { backgroundColor: cardBg }]}>
           <MaterialIcons name="storage" size={24} color="#4A90E2" />
           <Text style={[styles.statValue, { color: colors.text }]}>
             {(mockUsers.reduce((sum, u) => sum + u.storageUsed, 0) / 1024).toFixed(1)}
           </Text>
-          <Text style={[styles.statLabel, { color: colors.textSecondary }]}>TB</Text>
+          <Text style={[styles.statLabel, { color: textSecondary }]}>TB</Text>
         </View>
-        <View style={[styles.statCard, { backgroundColor: colors.card }]}>
+        <View style={[styles.statCard, { backgroundColor: cardBg }]}>
           <MaterialIcons name="videocam" size={24} color="#FFD700" />
           <Text style={[styles.statValue, { color: colors.text }]}>
             {mockUsers.reduce((sum, u) => sum + u.totalRecordings, 0)}
           </Text>
-          <Text style={[styles.statLabel, { color: colors.textSecondary }]}>تسجيل</Text>
+          <Text style={[styles.statLabel, { color: textSecondary }]}>تسجيل</Text>
         </View>
       </View>
 
@@ -217,7 +220,7 @@ export default function AdminDashboardUsers() {
               styles.filterButton,
               {
                 backgroundColor:
-                  filterStatus === status ? colors.primary : colors.card,
+                  filterStatus === status ? colors.primary : cardBg,
                 borderColor: colors.border,
               },
             ]}
@@ -229,7 +232,7 @@ export default function AdminDashboardUsers() {
                 {
                   color:
                     filterStatus === status
-                      ? colors.primaryForeground
+                      ? primaryForeground
                       : colors.text,
                 },
               ]}
@@ -257,7 +260,7 @@ export default function AdminDashboardUsers() {
 
       {/* Selected User Details */}
       {selectedUser && (
-        <View style={[styles.detailsPanel, { backgroundColor: colors.card }]}>
+        <View style={[styles.detailsPanel, { backgroundColor: cardBg }]}>
           <TouchableOpacity
             style={styles.closeButton}
             onPress={() => setSelectedUser(null)}
@@ -270,7 +273,7 @@ export default function AdminDashboardUsers() {
           </Text>
 
           <View style={styles.detailRow}>
-            <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>
+            <Text style={[styles.detailLabel, { color: textSecondary }]}>
               الاسم:
             </Text>
             <Text style={[styles.detailValue, { color: colors.text }]}>
@@ -279,7 +282,7 @@ export default function AdminDashboardUsers() {
           </View>
 
           <View style={styles.detailRow}>
-            <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>
+            <Text style={[styles.detailLabel, { color: textSecondary }]}>
               البريد الإلكتروني:
             </Text>
             <Text style={[styles.detailValue, { color: colors.text }]}>
@@ -288,7 +291,7 @@ export default function AdminDashboardUsers() {
           </View>
 
           <View style={styles.detailRow}>
-            <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>
+            <Text style={[styles.detailLabel, { color: textSecondary }]}>
               الهاتف:
             </Text>
             <Text style={[styles.detailValue, { color: colors.text }]}>
@@ -297,7 +300,7 @@ export default function AdminDashboardUsers() {
           </View>
 
           <View style={styles.detailRow}>
-            <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>
+            <Text style={[styles.detailLabel, { color: textSecondary }]}>
               تاريخ الانضمام:
             </Text>
             <Text style={[styles.detailValue, { color: colors.text }]}>
