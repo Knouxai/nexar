@@ -152,6 +152,33 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="payment"
+        options={{
+          title: "Billing",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="creditcard.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="live-chat"
+        options={{
+          title: "Chat",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="bubble.left.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="admin-dashboard"
+        options={{
+          title: "Admin",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="slider.horizontal.3" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="developer"
         options={{
           title: t.tabs.developer,
