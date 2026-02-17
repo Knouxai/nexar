@@ -156,7 +156,7 @@ export default function CustomerSupportScreen() {
                 </Text>
               </Pressable>
               <Text className="text-xs text-muted text-center">
-                Keep this key safe. You'll need it to activate premium features.
+                Keep this key safe. You&apos;ll need it to activate premium features.
               </Text>
             </View>
           )}

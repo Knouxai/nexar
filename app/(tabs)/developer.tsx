@@ -1,4 +1,4 @@
-import { ScrollView, Text, View, Pressable, Linking, Image } from "react-native";
+import { ScrollView, Text, View, Pressable, Linking } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useLanguage } from "@/lib/language-context";
 import { MaterialIcons } from "@expo/vector-icons";

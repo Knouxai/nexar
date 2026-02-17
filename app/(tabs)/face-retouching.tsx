@@ -8,9 +8,9 @@ export default function FaceRetouchingScreen() {
   const { t, language } = useLanguage();
   const [isProcessing, setIsProcessing] = useState(false);
   const [appliedEffects, setAppliedEffects] = useState<string[]>([]);
-  const [skinSmoothing, setSkinSmoothing] = useState(50);
-  const [teethWhitening, setTeethWhitening] = useState(30);
-  const [eyeEnlargement, setEyeEnlargement] = useState(20);
+  const [skinSmoothing] = useState(50);
+  const [teethWhitening] = useState(30);
+  const [eyeEnlargement] = useState(20);
 
   const handleApplyRetouching = async () => {
     setIsProcessing(true);

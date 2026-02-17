@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
 export default function VideoEditingScreen() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [brightness, setBrightness] = useState(0);
-  const [contrast, setContrast] = useState(0);
-  const [saturation, setSaturation] = useState(0);
-  const [speed, setSpeed] = useState(1);
+  const [brightness] = useState(0);
+  const [contrast] = useState(0);
+  const [saturation] = useState(0);
+  const [speed] = useState(1);
   const [transition, setTransition] = useState<"fade" | "slide" | "dissolve" | "none">("fade");
   const [quality, setQuality] = useState<"low" | "medium" | "high" | "4k">("high");
   const { t } = useLanguage();

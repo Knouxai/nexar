@@ -1,4 +1,4 @@
-import { ScrollView, Text, View, Pressable, TextInput, FlatList, ActivityIndicator } from "react-native";
+import { ScrollView, Text, View, Pressable, TextInput, ActivityIndicator } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useLanguage } from "@/lib/language-context";
 import { useState, useEffect } from "react";

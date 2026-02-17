@@ -95,8 +95,8 @@ class PaymentServiceClass {
   private listeners: Map<string, Function[]> = new Map();
 
   // Stripe & PayPal API keys (should be in env variables)
-  private stripeKey = process.env.STRIPE_SECRET_KEY || "sk_test_demo";
-  private paypalKey = process.env.PAYPAL_SECRET_KEY || "paypal_test_demo";
+  private stripeKey = process.env.STRIPE_SECRET_KEY || "sk_test_***";
+  private paypalKey = process.env.PAYPAL_SECRET_KEY || "paypal_test_***";
 
   addPaymentMethod(
     userId: string,
