@@ -98,6 +98,42 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="ai-features"
+        options={{
+          title: "AI",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="sparkles" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="face-retouching"
+        options={{
+          title: "Retouch",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="face.smiling" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="effects"
+        options={{
+          title: "Effects",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="wand.and.stars" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="analytics"
+        options={{
+          title: "Stats",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="chart.bar" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="developer"
         options={{
           title: t.tabs.developer,
