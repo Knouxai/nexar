@@ -35,6 +35,48 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
         }}
       />
+      <Tabs.Screen
+        name="screen-recording"
+        options={{
+          title: "Recording",
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="videocam" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="audio-recording"
+        options={{
+          title: "Audio",
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="mic" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="video-editing"
+        options={{
+          title: "Edit",
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="edit" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="cloud-sync"
+        options={{
+          title: "Cloud",
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="cloud-upload" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "Settings",
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="settings" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="developer"
+        options={{
+          title: "Developer",
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="person" color={color} />,
+        }}
+      />
     </Tabs>
   );
 }

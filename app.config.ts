@@ -32,7 +32,7 @@ const env = {
   appSlug: "knoux-nexar-v2",
   // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
   // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "",
+  logoUrl: "https://private-us-east-1.manuscdn.com/sessionFile/EZD8xZR5y9MUcQ41qdPksE/sandbox/EvDhx6nTgeu3NYwUJs89Xw-img-1_1771304061000_na1fn_aWNvbg.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvRVpEOHhaUjV5OU1VY1E0MXFkUGtzRS9zYW5kYm94L0V2RGh4Nm5UZ2V1M05Zd1VKczg5WHctaW1nLTFfMTc3MTMwNDA2MTAwMF9uYTFmbl9hV052YmcucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=LMy5DEKnvqF6e9KRi6XfJTq14T3XCZx9GUh7e1yyUeVomm4KDeOZrH5CSzuztL5BKL1y0-JtrIwjMnw7vtbSVt~Bsh~u--9B26NeVFxh4D74vFO5y9gAvwPjwykNsNd7aC-NhZD94mQywa60dRx-QRKRUhPVW3IL~QV8RFaepXjxY80ixvQ9hZYCwloFzt0CqaahHDBjp4PamhQDrLO9zRl2MwwQEeRXEeO5CURaW1ycqTGCMN6X7GOmmxOfYOEkVKWjsCqsitmelVUKzqBSszza4WiuzDRkIEuJwrYjMyGxJktZbFA~bW1Tgwe-kNqsq5QFeSLBjAEWug~zQM9gpg__",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,

@@ -18,7 +18,13 @@ const MAPPING = {
   "paperplane.fill": "send",
   "chevron.left.forwardslash.chevron.right": "code",
   "chevron.right": "chevron-right",
-} as IconMapping;
+  "videocam": "videocam",
+  "edit": "edit",
+  "cloud-upload": "cloud-upload",
+  "settings": "settings",
+  "mic": "mic",
+  "person": "person",
+} as any;
 
 /**
  * An icon component that uses native SF Symbols on iOS, and Material Icons on Android and web.
