@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Knoux Art Studio</string>
+    <string name="splash_tagline">Your Professional Offline Creative Studio</string>
+    
+    <!-- Home -->
+    <string name="welcome_message">Welcome to your creative space</string>
+    <string name="photo_editor">Photo Editor</string>
+    <string name="video_editor">Video Editor</string>
+    <string name="recent_projects">Recent Projects</string>
+    <string name="no_projects">No recent projects yet</string>
+    
+    <!-- Security -->
+    <string name="auth_title">Knoux Art Studio</string>
+    <string name="auth_subtitle">Authenticate to access your secure studio</string>
+</resources>

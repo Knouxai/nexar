@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">استوديو نوكس الفني</string>
+    <string name="splash_tagline">استوديو الإبداع الاحترافي المتكامل بدون إنترنت</string>
+    
+    <!-- Home -->
+    <string name="welcome_message">مرحباً بك في مساحتك الإبداعية</string>
+    <string name="photo_editor">محرر الصور</string>
+    <string name="video_editor">محرر الفيديو</string>
+    <string name="recent_projects">المشاريع الأخيرة</string>
+    <string name="no_projects">لا توجد مشاريع أخيرة بعد</string>
+    
+    <!-- Security -->
+    <string name="auth_title">استوديو نوكس الفني</string>
+    <string name="auth_subtitle">يرجى المصادقة للدخول إلى الاستوديو الآمن</string>
+</resources>
